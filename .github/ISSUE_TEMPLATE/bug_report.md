@@ -1,32 +1,31 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Pedidos para arreglar algo que no funciona
 title: "[BUG] "
 labels: bug
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+# Describe el error
+Una descripción clara y concisa de en qué consiste el error
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+# Para reproducirlo
+Pasos para reproducir el comportamiento:
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+Ve a "..."
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+Haz clic en "..."
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+Desplázate hacia abajo hasta "..."
 
-**Additional context**
-Add any other context about the problem here.
+Observa el error
+
+# Comportamiento esperado
+Una descripción clara y concisa de lo que esperabas que sucediera.
+
+# Capturas de pantalla
+Si es posible, añade capturas de pantalla para ayudar a explicar el problema.
+
+# Contexto adicional
+Añade cualquier otro contexto sobre el problema aquí.
