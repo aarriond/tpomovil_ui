@@ -13,7 +13,7 @@ Para el código del MCUXPRESSO: https://github.com/aarriond/tpomovil_server
 
 Para el código del umodel y diseños adicionales de hardware: https://github.com/aarriond/tpomovil_fsm
 =======
-Este repositorio contiene el código C++ del proyecto en **Qt Creator** para la PC, encargado de conectarse inalámbricamente mediante **Bluetooth (HC-06 / UART)** con el microcontrolador **NXP LPC845**, graficar las variables del vehículo en tiempo real y enviar comandos de encendido y velocidad crucero.
+Este repositorio contiene el código C++ del proyecto en **Qt Creator** para la PC, encargado de conectarse inalámbricamente mediante **Bluetooth (HC-05 / UART)** con el microcontrolador **NXP LPC845**, graficar las variables del vehículo en tiempo real y enviar comandos de encendido y velocidad crucero.
 >>>>>>> Stashed changes
 
 * **Código de firmware LPC845 (MCUXpresso):** [aarriond/tpomovil_server](https://github.com/aarriond/tpomovil_server)  
@@ -29,7 +29,7 @@ La interfaz reproduce fielmente la distribución funcional planteada en el bocet
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│  [ᛒ] ENLACE BLUETOOTH (HC-06)   [COM3 ▼] [⟳] [9600 ▼] [Conectar]  ● Estado  │
+│  [ᛒ] ENLACE BLUETOOTH (HC-05)   [COM3 ▼] [⟳] [9600 ▼] [Conectar]  ● Estado  │
 ├──────────────────────────────────────┬───────────────────────────────────────┤
 │  [ PANEL IZQUIERDO - COMANDOS ]      │  [ PANEL DERECHO - INSTRUMENTAL ]     │
 │                                      │                                       │
@@ -55,9 +55,9 @@ La interfaz reproduce fielmente la distribución funcional planteada en el bocet
 ```
 
 ### Componentes Principales:
-1. **Barra Superior (Conectividad Bluetooth HC-06):**
+1. **Barra Superior (Conectividad Bluetooth HC-05):**
    * Selector dinámico de puertos serie (`COM1`, `COM2`, `COM3`, etc.).
-   * Botón de refresco (`⟳`) y selector de Baudrate (9600 por defecto para HC-06, 115200).
+   * Botón de refresco (`⟳`) y selector de Baudrate (9600 por defecto para el HC-05 en modo datos, 115200).
    * Indicador LED de estado de enlace (Conectado / Desconectado).
    * **Modo Demo:** Permite iniciar una simulación interna de aceleración, cambios y vaciado de tanque para probar o defender la interfaz sin necesidad de conectar el hardware físico.
 2. **Panel Izquierdo (Comandos y Estado Global):**

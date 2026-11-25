@@ -59,7 +59,7 @@ void MainWindow::setupUi()
     btIcon->setObjectName("bluetoothIcon");
     headerLayout->addWidget(btIcon);
 
-    QLabel *btTitle = new QLabel(tr("<b>ENLACE BLUETOOTH (HC-06)</b>"), this);
+    QLabel *btTitle = new QLabel(tr("<b>ENLACE BLUETOOTH (HC-05)</b>"), this);
     headerLayout->addWidget(btTitle);
 
     headerLayout->addSpacing(10);
