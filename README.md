@@ -1,20 +1,10 @@
-<<<<<<< Updated upstream
-# info2_2025
-=======
 # info2_2026 - UI hecha en Qt (TPO Móvil)
->>>>>>> Stashed changes
 
 ## Descripción
 
 Interfaz gráfica de usuario (**Tablero de Control e Instrumentación Virtual**) para el Trabajo Práctico Obligatorio (TPO) de la materia **Informática II (UTN FRBA - Plan 2023)**.
 
-<<<<<<< Updated upstream
-Para el código del MCUXPRESSO: https://github.com/aarriond/tpomovil_server
-
-Para el código del umodel y diseños adicionales de hardware: https://github.com/aarriond/tpomovil_fsm
-=======
 Este repositorio contiene el código C++ del proyecto en **Qt Creator** para la PC, encargado de conectarse inalámbricamente mediante **Bluetooth (HC-05 / UART)** con el microcontrolador **NXP LPC845**, graficar las variables del vehículo en tiempo real y enviar comandos de encendido y velocidad crucero.
->>>>>>> Stashed changes
 
 * **Código de firmware LPC845 (MCUXpresso):** [aarriond/tpomovil_server](https://github.com/aarriond/tpomovil_server)  
 * **Desarrollo de hardware y esquemáticos (KiCad):** [aarriond/tpomovil_cad](https://github.com/aarriond/tpomovil_cad)  
