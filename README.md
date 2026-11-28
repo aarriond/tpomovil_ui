@@ -125,7 +125,7 @@ El sistema de logging está estructurado en **tres niveles funcionales** para ga
 > **Cambios pendientes en el código (a hacer manualmente)**, según la revisión de las FSMs del firmware:
 > * **Códigos de falla:** el firmware envía el código como texto (`E01`, `E02`), igual que en el LCD. Hoy `SerialController` lo convierte a entero, por lo que `E01` se leería como 0. Hay que tratarlo como texto en `fallaReceived` y `onFallaReceived`.
 > * **`$PWR` y `$CRU` van en los dos sentidos:** el tablero envía la orden y el firmware informa el estado real. El estado de encendido y de velocidad crucero se actualiza solo con lo que informa el firmware; el modo demo es la única excepción.
-> * **Arranque con freno:** el firmware rechaza el encendido si el freno no está pisado. El aviso de arranque rechazado debe incluir ese motivo.
+> * **Arranque con freno y sin acelerador:** el firmware rechaza el encendido si el freno no está pisado o si el acelerador está pisado. El aviso de arranque rechazado debe incluir esos motivos.
 > * **Velocidad crucero:** el firmware descarta la activación si no está en 4.ª o si el acelerador no está pisado por encima de ralentí. El tablero puede seguir habilitando el botón solo en 4.ª; la condición del acelerador la controla el firmware.
 
 ---
