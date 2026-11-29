@@ -114,11 +114,9 @@ El sistema de logging está estructurado en **tres niveles funcionales** para ga
 | **Velocímetro** | `$VEL,<kmh>*CRC\n` | `$VEL,60*2A\n` $\rightarrow$ 60 km/h. |
 | **Tacómetro** | `$RPM,<rpm>*CRC\n` | `$RPM,120*3C\n` $\rightarrow$ 120 RPM. |
 | **Transmisión** | `$MAR,<marcha>*CRC\n` | `$MAR,3*08\n` $\rightarrow$ Tercera velocidad. |
-| **Fallas** | `$ERR,<codigo>,<texto>*CRC
-` | `$ERR,E01,INTERRUPCION_SECUENCIA*CRC
-` $ightarrow$ Falla de combustión (`E01`) o de medición de combustible (`E02`). |
-| **Comando Encendido** | `$PWR,<1/0>*CRC\n` | `$PWR,1*20\n` $\rightarrow$ Orden de encender motor desde UI. |
-| **Comando Crucero** | `$CRU,<1/0>*CRC\n` | `$CRU,1*35\n` $\rightarrow$ Orden de fijar velocidad crucero. |
+| **Fallas** | `$ERR,<codigo>,<texto>*CRC\n` | `$ERR,E01,INTERRUPCION_SECUENCIA*CRC\n` $\rightarrow$ Falla de combustión (`E01`) o de medición de combustible (`E02`). |
+| **Encendido (bidireccional)** | `$PWR,<1/0>*CRC\n` | `$PWR,1*20\n` $\rightarrow$ UI envía orden; firmware confirma estado real. |
+| **Crucero (bidireccional)** | `$CRU,<1/0>*CRC\n` | `$CRU,1*35\n` $\rightarrow$ UI envía orden; firmware confirma estado real. |
 
 
 > [!NOTE]
@@ -126,7 +124,8 @@ El sistema de logging está estructurado en **tres niveles funcionales** para ga
 > * **Códigos de falla:** el firmware envía el código como texto (`E01`, `E02`), igual que en el LCD. Hoy `SerialController` lo convierte a entero, por lo que `E01` se leería como 0. Hay que tratarlo como texto en `fallaReceived` y `onFallaReceived`.
 > * **`$PWR` y `$CRU` van en los dos sentidos:** el tablero envía la orden y el firmware informa el estado real. El estado de encendido y de velocidad crucero se actualiza solo con lo que informa el firmware; el modo demo es la única excepción.
 > * **Arranque con freno y sin acelerador:** el firmware rechaza el encendido si el freno no está pisado o si el acelerador está pisado. El aviso de arranque rechazado debe incluir esos motivos.
-> * **Velocidad crucero:** el firmware descarta la activación si no está en 4.ª o si el acelerador no está pisado por encima de ralentí. El tablero puede seguir habilitando el botón solo en 4.ª; la condición del acelerador la controla el firmware.
+> * **Velocidad crucero:** el firmware descarta la activación si no está en 4.ª o si el acelerador no está pisado por encima de ralentí (ni si está pisado el freno o por debajo de 40 rpm). El tablero puede seguir habilitando el botón solo en 4.ª; las condiciones restantes las controla el firmware.
+> * **Escala de velocímetro / resincronización:** el servidor calcula `km/h = rpm_transmisión × 0,12` (hasta `~22 km/h` a 187 rpm) frente al dial actual `0..120 km/h`, y todavía resta definir la trama de borrado de `$ERR`, el aviso de `m_avisarNoListo()` y la resincronización de `$PWR`/`$CRU`/`$MAR` al reconectar.
 
 ---
 
