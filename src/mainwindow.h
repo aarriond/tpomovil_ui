@@ -49,6 +49,7 @@ private slots:
     // Simulation / Demo Mode (permite probar la UI sin hardware conectado)
     void onDemoModeToggled();
     void onDemoTick();
+    void onDemoFrenoClicked();
 
 private:
     void setupUi();
@@ -69,6 +70,7 @@ private:
     // Left Panel (Comandos y Estado)
     QPushButton *m_btnPower;
     QPushButton *m_btnCruise;
+    QPushButton *m_btnDemoFreno;
     QLabel *m_lblFsmEstado;
     QLabel *m_lblTanqueEstado;
     QLabel *m_lblFallaBanner;
@@ -93,6 +95,9 @@ private:
     // Demo Mode Timer
     QTimer *m_demoTimer;
     int m_demoStep;
+    // Fase de la curva de rpm simulada: no avanza durante el crucero, así al
+    // cancelarlo las rpm siguen desde el valor fijo en lugar de saltar.
+    int m_demoFase;
 };
 
 #endif // MAINWINDOW_H

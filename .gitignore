@@ -56,3 +56,26 @@ compile_commands.json
 release/
 debug/
 .qmake.stash
+
+# Configuración local de IDEs, editores y asistentes (cada máquina tiene la suya)
+.vscode/
+.idea/
+.vs/
+.fleet/
+.cursor/
+.history/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+*.swp
+.claude/settings.json
+.claude/settings.local.json
+CLAUDE.local.md
+.gemini/
+
+# Qt Creator / CMake / clangd: compilación y estado local
+build/
+.qtcreator/
+.qtc_clangd/
+.cache/
+CMakeUserPresets.json

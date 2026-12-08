@@ -16,6 +16,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_currentGear("N")
     , m_demoTimer(new QTimer(this))
     , m_demoStep(0)
+    , m_demoFase(0)
 {
     setupUi();
     setupStyling();
@@ -123,6 +124,15 @@ void MainWindow::setupUi()
     m_btnCruise->setMinimumHeight(80);
     m_btnCruise->setEnabled(false); // Solo operable en marcha máxima y motor encendido
     leftPanelLayout->addWidget(m_btnCruise);
+
+    // Freno simulado (solo modo demo): el protocolo no tiene trama de freno; el
+    // firmware cancela el crucero al frenar y lo informa con $CRU,0.
+    m_btnDemoFreno = new QPushButton(tr("SIMULAR FRENO (DEMO)"), this);
+    m_btnDemoFreno->setObjectName("btnDemoFreno");
+    m_btnDemoFreno->setToolTip(tr("Simula que el firmware canceló el crucero por freno ($CRU,0)"));
+    m_btnDemoFreno->setEnabled(false); // Solo con el crucero activo
+    m_btnDemoFreno->setVisible(false); // Solo en modo demo
+    leftPanelLayout->addWidget(m_btnDemoFreno);
 
     // Tarjeta de Estado del Vehículo y Tanque
     QGroupBox *statusGroup = new QGroupBox(tr("ESTADO OPERATIVO (LPC845)"), this);
@@ -367,6 +377,7 @@ void MainWindow::setupConnections()
     // Demo Mode
     connect(m_btnDemoMode, &QPushButton::toggled, this, &MainWindow::onDemoModeToggled);
     connect(m_demoTimer, &QTimer::timeout, this, &MainWindow::onDemoTick);
+    connect(m_btnDemoFreno, &QPushButton::clicked, this, &MainWindow::onDemoFrenoClicked);
 }
 
 void MainWindow::onRefreshPortsClicked()
@@ -525,6 +536,7 @@ void MainWindow::onEstadoMotorReceived(bool encendido)
 void MainWindow::onCruceroReceived(bool activo)
 {
     m_cruceroActivo = activo;
+    m_btnDemoFreno->setEnabled(activo);
     if (activo) {
         m_btnCruise->setText(tr("VELOCIDAD CRUCERO\n[ ACTIVA (FIJA) ]"));
         m_btnCruise->setStyleSheet("background-color: #3a2e15; border: 2px solid #ffaa00; color: #ffaa00; font-size: 14px; border-radius: 8px;");
@@ -548,12 +560,15 @@ void MainWindow::onDemoModeToggled()
         m_btnDemoMode->setText(tr("Modo Demo: ON"));
         m_btnDemoMode->setStyleSheet("background-color: #005b8a; color: #ffffff; border-color: #00d2ff;");
         m_demoStep = 0;
+        m_demoFase = 0;
+        m_btnDemoFreno->setVisible(true);
         m_demoTimer->start(200); // Ticks cada 200 ms
         logRawLine(tr("[INFO] Modo demostración iniciado"), true);
     } else {
         m_btnDemoMode->setText(tr("Modo Demo: OFF"));
         m_btnDemoMode->setStyleSheet("");
         m_demoTimer->stop();
+        m_btnDemoFreno->setVisible(false);
         logRawLine(tr("[INFO] Modo demostración detenido"), true);
     }
 }
@@ -569,23 +584,29 @@ void MainWindow::onDemoTick()
 
     if (!m_motorEncendido) return;
 
-    // Simular RPM entre ralentí (15 rpm) y aceleración hasta 120 rpm
-    int simulatedRpm = 15 + static_cast<int>(50.0 * (1.0 + qSin(m_demoStep * 0.1)));
-    onRpmReceived(simulatedRpm);
+    // Con el crucero activo, rpm, marcha y velocidad quedan fijas en el valor del
+    // momento de la activación, igual que en el firmware, hasta que se cancele.
+    if (!m_cruceroActivo) {
+        m_demoFase++;
 
-    // Simular marcha y velocidad vinculada
-    if (simulatedRpm < 30) {
-        onMarchaReceived("1");
-        onVelocidadReceived(simulatedRpm / 3);
-    } else if (simulatedRpm < 60) {
-        onMarchaReceived("2");
-        onVelocidadReceived(simulatedRpm / 2);
-    } else if (simulatedRpm < 90) {
-        onMarchaReceived("3");
-        onVelocidadReceived(static_cast<int>(simulatedRpm * 0.7));
-    } else {
-        onMarchaReceived("4");
-        onVelocidadReceived(static_cast<int>(simulatedRpm * 0.9));
+        // Simular RPM entre ralentí (15 rpm) y aceleración hasta 120 rpm
+        int simulatedRpm = 15 + static_cast<int>(50.0 * (1.0 + qSin(m_demoFase * 0.1)));
+        onRpmReceived(simulatedRpm);
+
+        // Simular marcha y velocidad vinculada
+        if (simulatedRpm < 30) {
+            onMarchaReceived("1");
+            onVelocidadReceived(simulatedRpm / 3);
+        } else if (simulatedRpm < 60) {
+            onMarchaReceived("2");
+            onVelocidadReceived(simulatedRpm / 2);
+        } else if (simulatedRpm < 90) {
+            onMarchaReceived("3");
+            onVelocidadReceived(static_cast<int>(simulatedRpm * 0.7));
+        } else {
+            onMarchaReceived("4");
+            onVelocidadReceived(static_cast<int>(simulatedRpm * 0.9));
+        }
     }
 
     // Simular consumo progresivo de combustible (100% bajando hasta reserva)
@@ -599,4 +620,13 @@ void MainWindow::onDemoTick()
     // Simular una trama RX en la consola para visualizar formato real
     logRawLine(QString("$COMB,%1,%2*1A").arg(fuelLevel).arg(estadoFsm), true);
     logRawLine(QString("$VEL,%1*2B").arg(m_gaugeSpeed->value()), true);
+}
+
+void MainWindow::onDemoFrenoClicked()
+{
+    // Lo que enviaría el firmware al cancelar el crucero por freno.
+    // 58 = XOR de los caracteres de "CRU,0" en hexadecimal.
+    logRawLine(tr("[INFO] Freno simulado"), true);
+    logRawLine(QStringLiteral("$CRU,0*58"), true);
+    onCruceroReceived(false);
 }
