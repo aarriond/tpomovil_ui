@@ -9,7 +9,6 @@ Este repositorio contiene el código C++ del proyecto en **Qt Creator** para la 
 * **Código de firmware LPC845 (MCUXpresso):** [aarriond/tpomovil_server](https://github.com/aarriond/tpomovil_server)  
 * **Desarrollo de hardware y esquemáticos (KiCad):** [aarriond/tpomovil_cad](https://github.com/aarriond/tpomovil_cad)  
 * **Código de la interfaz gráfica (Qt):** [aarriond/tpomovil_ui](https://github.com/aarriond/tpomovil_ui)  
-* **Repositorio general integrador:** [aarriond/tpomovil_general](https://github.com/aarriond/tpomovil_general)  
 
 ---
 
